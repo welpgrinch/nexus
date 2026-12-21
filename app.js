@@ -38,17 +38,17 @@ function tableRows(rows) {
 
 function dashboard() {
   document.getElementById('content').innerHTML = `
-    ${head('Business Dashboard','Welcome back, Ahmed. Here is today’s performance.', '<button class="secondary-btn" id="exportBtn">Export report</button>')}
+    ${head('Business Dashboard','Welcome back, Yosef. Here is today’s performance.', '<button class="secondary-btn" id="exportBtn">Export report</button>')}
     <div class="metrics">
-      ${metric('Total Revenue','$284,650','↑ 12.8% this month','sales')}
-      ${metric('Stock Value','$1.42M','Across 5 warehouses','inventory')}
+      ${metric('Total Revenue','284,650 Birr','↑ 12.8% this month','sales')}
+      ${metric('Stock Value','1.42M Birr','Across 5 warehouses','inventory')}
       ${metric('Open Orders','148','24 awaiting dispatch','purchasing')}
-      ${metric('Net Profit','$68,240','↑ 8.4% this month','accounting')}
+      ${metric('Net Profit','68,240 Birr','↑ 8.4% this month','accounting')}
     </div>
     <div class="grid-2">
       <div class="card"><div class="card-head"><h2>Revenue Overview</h2><a href="#" class="text-link">This year⌄</a></div><div class="chart"><div class="bars">${[72,58,82,68,92,74,96,88,108,99,116,128].map(v=>`<div class="bar" style="height:${v/1.45}%"></div>`).join('')}</div><div class="chart-labels"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div></div></div>
       <div class="card"><div class="card-head"><h2>Recent Activity</h2><button class="text-link">View all</button></div><div class="activity">
-        ${activityRow('sales','Invoice INV-2026-1842 created','Al Salam Construction','$4,850','8m')}
+        ${activityRow('sales','Invoice INV-2026-1842 created','Al Salam Construction','4,850 Birr','8m')}
         ${activityRow('inventory','Stock received','250 pieces of Rebar 12mm','', '32m')}
         ${activityRow('purchasing','Purchase order approved','PO-2026-0091 by Omar','', '1h')}
         ${activityRow('crm','New customer added','Gulf Metal Works','', '2h')}
@@ -62,7 +62,7 @@ function activityRow(icon,title,desc,extra,time){
 
 function inventory(){
   document.getElementById('content').innerHTML=`${head('Inventory','Manage products, stock levels and warehouse movements','<button class="primary-btn" id="addProductBtn">+ Add product</button>')}
-  <div class="stats-row">${stats('On-hand value','$1.42M','+4.2%')}${stats('Low stock items','3','Requires attention')}${stats('Warehouse locations','5','All operational')}</div>
+  <div class="stats-row">${stats('On-hand value','1.42M Birr','+4.2%')}${stats('Low stock items','3','Requires attention')}${stats('Warehouse locations','5','All operational')}</div>
   <div class="card table-card"><div class="table-tools"><input id="productSearch" placeholder="Search products..."><select><option>All categories</option><option>Rebar</option><option>Plate</option><option>Sheet</option></select><button class="secondary-btn">Filters</button></div><table><thead><tr><th>Product</th><th>Category</th><th>Quantity</th><th>Status</th><th></th></tr></thead><tbody id="productRows">${tableRows(products)}</tbody></table></div>`;
   document.getElementById('addProductBtn').onclick=()=>openProductModal();
   document.getElementById('productSearch').oninput=e=>document.getElementById('productRows').innerHTML=tableRows(products.filter(p=>(p.name+p.code).toLowerCase().includes(e.target.value.toLowerCase())));
@@ -71,12 +71,12 @@ function stats(label,value,note){return `<div class="stat-card"><span>${label}</
 
 function genericModule(view){
   const configs={
-    purchasing:['Purchasing','Supplier orders, quotations and purchase invoices','purchase','Total payables','$86,420','Open POs','12','Suppliers','38'],
-    sales:['Sales','Invoices, quotations and customer transactions','sales','Monthly sales','$284,650','Open invoices','31','Customers','246'],
-    accounting:['Accounting & Finance','Cash, bank accounts, journals and financial reports','accounting','Cash balance','$342,800','Receivable','$128,400','Payable','$86,420'],
+    purchasing:['Purchasing','Supplier orders, quotations and purchase invoices','purchase','Total payables','86,420 Birr','Open POs','12','Suppliers','38'],
+    sales:['Sales','Invoices, quotations and customer transactions','sales','Monthly sales','284,650 Birr','Open invoices','31','Customers','246'],
+    accounting:['Accounting & Finance','Cash, bank accounts, journals and financial reports','accounting','Cash balance','342,800 Birr','Receivable','128,400 Birr','Payable','86,420 Birr'],
     crm:['Customer & Supplier CRM','Profiles, transactions and relationship history','crm','Active customers','246','Quotes converted','72%','Open leads','18'],
     warehouse:['Warehouse','Locations, stock transfers and warehouse counts','warehouse','Stock locations','5','Pending transfers','9','Stock checks','14'],
-    hr:['Employees','Employee records, attendance and payroll','hr','Employees','48','On leave','4','Payroll month','$92,600'],
+    hr:['Employees','Employee records, attendance and payroll','hr','Employees','48','On leave','4','Payroll month','92,600 Birr'],
     reports:['Reports & Analytics','Operational and financial reporting','reports','Reports generated','128','Scheduled','8','Exported this month','42'],
     logistics:['Logistics & Delivery','Dispatches, vehicles and delivery confirmation','logistics','In transit','16','Delivered today','24','Delayed','2'],
     configuration:['Configuration','Company, tax, currency, permissions and system settings','settings','System status','Healthy','Active users','15','Database','PostgreSQL']
@@ -109,8 +109,8 @@ function pos(){
   document.getElementById('clearCart').onclick=()=>{cart=[];renderCart()};
   document.getElementById('posSearch').oninput=e=>{const q=e.target.value.toLowerCase();document.getElementById('posGrid').innerHTML=posCards(products.filter(p=>p.name.toLowerCase().includes(q)));document.querySelectorAll('.pos-item button').forEach(b=>b.onclick=()=>{const p=products.find(x=>x.code===b.dataset.code);cart.push(p);renderCart()})};
 }
-function posCards(list=products){return list.map(p=>`<div class="pos-item"><span class="product-box">${icons.pos}</span><strong>${p.name}</strong><small>${p.code} · ${p.stock} in stock</small><button data-code="${p.code}">AED ${(p.cost).toLocaleString()} · Add</button></div>`).join('')}
-function cartRows(){const total=cart.reduce((s,p)=>s+p.cost,0);return `<div>${cart.map(p=>`<div class="cart-row"><span>${p.name}</span><strong>AED ${p.cost.toLocaleString()}</strong></div>`).join('')||'<div class="cart-row"><span>No items selected</span></div>'}</div><div class="cart-total"><span>Total</span><span>AED ${total.toLocaleString()}</span></div><button class="primary-btn" id="checkoutBtn">Complete sale</button>`}
+function posCards(list=products){return list.map(p=>`<div class="pos-item"><span class="product-box">${icons.pos}</span><strong>${p.name}</strong><small>${p.code} · ${p.stock} in stock</small><button data-code="${p.code}">${(p.cost).toLocaleString()} Birr · Add</button></div>`).join('')}
+function cartRows(){const total=cart.reduce((s,p)=>s+p.cost,0);return `<div>${cart.map(p=>`<div class="cart-row"><span>${p.name}</span><strong>${p.cost.toLocaleString()} Birr</strong></div>`).join('')||'<div class="cart-row"><span>No items selected</span></div>'}</div><div class="cart-total"><span>Total</span><span>${total.toLocaleString()} Birr</span></div><button class="primary-btn" id="checkoutBtn">Complete sale</button>`}
 function renderCart(){document.getElementById('cartRows').innerHTML=cartRows();document.getElementById('checkoutBtn').onclick=()=>{if(!cart.length)return toast('Add a product first');cart=[];renderCart();toast('Sale completed successfully')}}
 
 function openProductModal(){
