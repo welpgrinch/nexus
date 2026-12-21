@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus ERP — Steel Trading</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <button class="brand-mark" aria-label="Nexus ERP home" data-view="dashboard">N</button>
+        <div>
+          <strong>NEXUS ERP</strong>
+          <span>Steel Trading</span>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span data-icon="dashboard"></span><span>Dashboard</span></button>
+        <button class="nav-item" data-view="inventory"><span data-icon="inventory"></span><span>Inventory</span><b id="lowStockBadge">3</b></button>
+        <button class="nav-item" data-view="purchasing"><span data-icon="purchasing"></span><span>Purchasing</span></button>
+        <button class="nav-item" data-view="sales"><span data-icon="sales"></span><span>Sales</span></button>
+        <button class="nav-item" data-view="accounting"><span data-icon="accounting"></span><span>Accounting</span></button>
+        <button class="nav-item" data-view="crm"><span data-icon="crm"></span><span>CRM</span></button>
+        <button class="nav-item" data-view="warehouse"><span data-icon="warehouse"></span><span>Warehouse</span></button>
+        <button class="nav-item" data-view="hr"><span data-icon="hr"></span><span>Employees</span></button>
+        <button class="nav-item" data-view="pos"><span data-icon="pos"></span><span>POS</span></button>
+        <button class="nav-item" data-view="reports"><span data-icon="reports"></span><span>Reports</span></button>
+        <button class="nav-item" data-view="logistics"><span data-icon="logistics"></span><span>Logistics</span></button>
+        <button class="nav-item" data-view="configuration"><span data-icon="settings"></span><span>Configuration</span></button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="system-status"><i></i><span>All systems operational</span></div>
+        <button class="profile" data-view="configuration">
+          <span class="avatar">AM</span><span><strong>Ahmed Malik</strong><small>Super Administrator</small></span>
+          <span data-icon="chevron"></span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu"><span data-icon="menu"></span></button>
+        <div class="search-wrap">
+          <span data-icon="search"></span>
+          <input id="globalSearch" type="search" placeholder="Search anything...">
+          <kbd>⌘ K</kbd>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" aria-label="Notifications"><span data-icon="bell"></span><i class="notification-dot"></i></button>
+          <button class="icon-btn" aria-label="Help"><span data-icon="help"></span></button>
+          <button class="add-btn" id="quickAdd"><span data-icon="plus"></span><span>Quick Add</span></button>
+        </div>
+      </header>
+      <section class="content" id="content"></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header><div><span class="eyebrow">Nexus ERP</span><h2 id="modalTitle">Quick Add</h2></div><button class="icon-btn" id="closeModal" aria-label="Close">×</button></header>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
