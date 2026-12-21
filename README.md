@@ -4,13 +4,22 @@ A desktop-first ERP interface for NEXUS STEEL TRADING, based on the supplied pro
 
 ## Run
 
-Open `index.html` directly, or serve the folder:
+The login API uses Vercel serverless functions. For local development, install the Vercel CLI and run:
 
 ```powershell
-python -m http.server 8080
+npm install -g vercel
+vercel dev
 ```
 
-Then visit `http://localhost:8080`.
+Set `NEXUS_ADMIN_PASSWORD=admin` and `NEXUS_SESSION_SECRET` in a local `.env.local` file (ignored by Git) before starting. Generate a session secret with:
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+For deployment, add both values under **Vercel → Project Settings → Environment Variables** and redeploy. The login username is `yosef` (case-insensitive). The password is read from the environment and is never stored in the repository.
+
+> **Showcase only:** `admin` is a weak password. Use a unique, strong password before sharing the deployment. This demo gate does not protect the static mock ERP data or replace production authentication and server-side authorization.
 
 ## Implementation Checklist
 
@@ -33,3 +42,6 @@ Then visit `http://localhost:8080`.
 - [x] Global search shortcuts
 - [x] Quick-add modal
 - [x] Toast feedback for actions
+- [x] Server-validated username/password login with an HTTP-only session cookie
+- [x] Sign-out and session expiry
+- [x] Environment-based credentials (no password committed)
